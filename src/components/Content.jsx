@@ -1,43 +1,48 @@
 import React from "react";
-import Footer from "./Footer"; // Footer is now inside the section
 
 export default function Content() {
   return (
     <section
-      id="content-section" // <-- Added ID for navigation
-      className="h-screen w-screen flex flex-col items-center justify-center text-white text-center px-4 md:px-6 bg-cover bg-center bg-no-repeat relative"
+      id="content-section"
+      className="relative flex flex-col items-center justify-center w-screen h-screen px-4 text-center text-white bg-center bg-no-repeat bg-cover md:px-6"
       style={{ backgroundImage: `url('/background/tiktok.jpg')` }}
     >
-      {/* Overlay for readability */}
+      {/* Overlay */}
       <div className="absolute inset-0 bg-black/50"></div>
 
       {/* Content */}
-      <div className="relative z-10 flex flex-col items-center max-w-lg md:max-w-xl w-full mt-20">
+      <div className="relative z-10 flex flex-col items-center w-full max-w-lg mt-20 md:max-w-xl">
         {/* Title */}
-        <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold mb-4 drop-shadow-xl">
-          Games
+        <h1 className="mb-4 text-3xl font-extrabold md:text-4xl lg:text-5xl drop-shadow-xl">
+          My Top Picks
         </h1>
 
-        {/* Main Game Image (smaller) */}
+        {/* Subtitle */}
+        <p className="mb-6 text-sm md:text-base opacity-90">
+          Sharing some apps & experiences I've been trying lately 👇
+        </p>
+
+        {/* Image */}
         <img
           src="/games/g63.png"
-          alt="G63 Game"
-          className="w-40 md:w-56 lg:w-64 mb-6 rounded-xl shadow-2xl"
+          alt="featured app"
+          className="w-40 mb-6 shadow-2xl md:w-56 lg:w-64 rounded-xl"
         />
 
-        {/* Play Now Button - Green, Floating, Gap from Logo */}
+        {/* Button (soft CTA) */}
         <a
           href="https://g63slot.com/?pid=1918406165"
           target="_blank"
           rel="noopener noreferrer"
-          className="bg-green-500 text-white px-6 md:px-8 py-2 md:py-3 rounded-full text-base md:text-lg font-bold shadow-2xl mb-8
-                     transform transition-transform duration-300 animate-bounce"
+          className="px-6 py-2 mb-6 text-base font-semibold text-white transition-transform duration-300 transform bg-blue-500 rounded-full shadow-xl md:px-8 md:py-3 md:text-lg hover:scale-105"
         >
-          Play Here
+          Check it out
         </a>
 
-        {/* Inline Footer */}
-        <Footer />
+        {/* Disclaimer */}
+        <p className="max-w-md mt-4 text-xs opacity-70">
+          For entertainment purposes only. No guaranteed results. 18+ only.
+        </p>
       </div>
     </section>
   );
